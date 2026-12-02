@@ -151,28 +151,31 @@ p { margin: 0; }
   overflow: hidden;
   color: #f3f7f4;
   background:
-    linear-gradient(105deg, rgba(10, 22, 17, 0.92) 0%, rgba(10, 22, 17, 0.72) 42%, rgba(10, 22, 17, 0.35) 100%),
+    linear-gradient(105deg, rgba(10, 22, 17, 0.94) 0%, rgba(10, 22, 17, 0.78) 48%, rgba(10, 22, 17, 0.42) 100%),
     url("../assets/products/pdf/linda-3.png") center/cover no-repeat;
-  min-height: min(88vh, 720px);
+  min-height: min(88vh, 760px);
   display: grid;
-  align-items: end;
+  align-items: center;
 }
 .hero::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
-  height: 120px;
+  height: 100px;
   background: linear-gradient(transparent, rgba(230, 235, 230, 0.95));
   pointer-events: none;
 }
-.hero .wrap {
+.hero-grid {
   position: relative;
   z-index: 1;
-  padding: 4.5rem 0 3.5rem;
-  max-width: 720px;
-  margin-left: max(1rem, calc((100% - var(--max)) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+  padding: 3.5rem 0 3.25rem;
   animation: rise 0.8s ease both;
 }
+.hero-copy { max-width: 36rem; }
 .hero .eyebrow {
   display: inline-block;
   margin-bottom: 1rem;
@@ -188,13 +191,70 @@ p { margin: 0; }
   margin-bottom: 1rem;
   max-width: 16ch;
 }
-.hero p {
-  font-size: 1.08rem;
+.hero-copy > p {
+  font-size: 1.05rem;
   color: #d5e0d9;
   max-width: 42ch;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.hero-search {
+  background: rgba(248, 251, 248, 0.96);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.3rem 1.15rem;
+  box-shadow: 0 22px 55px rgba(8, 16, 12, 0.28);
+  animation: rise 0.85s ease 0.1s both;
+}
+.hero-search-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-search h2 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  margin-bottom: 0.85rem;
+  color: var(--forest);
+}
+.hero-search label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.hero-search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.hero-search-row .btn {
+  white-space: nowrap;
+  min-height: 2.75rem;
+}
+.hero-search .code-chips { margin-top: 0.9rem; }
+.hero-search .code-chips .tag {
+  background: rgba(23, 53, 40, 0.1);
+  color: var(--forest);
+  border: 1px solid rgba(23, 53, 40, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hero-search .code-chips .tag:hover {
+  background: rgba(183, 121, 31, 0.18);
+  border-color: rgba(183, 121, 31, 0.35);
+  transform: translateY(-1px);
+}
+.hero-search-note {
+  margin-top: 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
 
 .section { padding: 3.25rem 0; }
 .section h2 { font-size: clamp(1.55rem, 2.4vw, 2rem); margin-bottom: 0.6rem; }
@@ -251,13 +311,6 @@ p { margin: 0; }
 .vat { font-size: 0.78rem; color: var(--muted); }
 .actions { display: grid; gap: 0.45rem; margin-top: auto; }
 
-.search-panel {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 1rem;
-  align-items: stretch;
-}
-.search-panel label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
 input, select, textarea {
   width: 100%;
   min-height: 2.75rem;
@@ -363,11 +416,18 @@ textarea { min-height: 6rem; resize: vertical; }
 .reveal-delay-2 { animation-delay: 0.22s; }
 
 @media (max-width: 980px) {
-  .grid-4, .grid-3, .search-panel, .catalog-layout, .product-layout { grid-template-columns: 1fr; }
+  .grid-4, .grid-3, .catalog-layout, .product-layout { grid-template-columns: 1fr; }
   .nav-cta { margin-left: 0; width: 100%; }
-  .hero { min-height: 70vh; }
+  .hero { min-height: auto; align-items: start; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 0 2.25rem;
+    gap: 1.25rem;
+  }
+  .hero-search { order: -1; }
 }
 @media (max-width: 640px) {
   .grid-2 { grid-template-columns: 1fr; }
   .hero h1 { max-width: none; }
+  .hero-search-row { grid-template-columns: 1fr; }
 }
