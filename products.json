@@ -6,7 +6,7 @@
     "price": 8000,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/rp-18-praktik.png",
+    "img": "assets/products/studio/pdf_rp-18-praktik.jpg",
     "short": "Облегчённая ёмкость 18 л с гидропультом; наспинник с теплоизоляцией.",
     "audiences": [
       "leshoz",
@@ -69,7 +69,7 @@
     "price": 6900,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/rp-15.png",
+    "img": "assets/products/studio/pdf_rp-15.jpg",
     "short": "Ёмкость 15 л из ударопрочной пластмассы; тушение водой и растворами смачивателей.",
     "audiences": [
       "leshoz",
@@ -122,7 +122,7 @@
     "price": 11500,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/rp-18-profi.png",
+    "img": "assets/products/studio/pdf_rp-18-profi.jpg",
     "short": "Рюкзак-ёмкость 19±1 л с теплоизолирующей подкладкой; гидропульт из нержавеющей стали.",
     "audiences": [
       "leshoz",
@@ -172,7 +172,7 @@
     "price": 16000,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/az-4.png",
+    "img": "assets/products/studio/pdf_az-4.jpg",
     "short": "Система предотвращения обратного выхлопа огня; регулировка подачи воздуха и интенсивности горения.",
     "audiences": [
       "leshoz",
@@ -218,7 +218,7 @@
     "price": 66000,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/linda-pro.png",
+    "img": "assets/products/studio/pdf_linda-pro.jpg",
     "short": "Индивидуальное моторизованное средство пожаротушения; ёмкость 18 л на спине, двигатель на плечевом ремне.",
     "audiences": [
       "leshoz",
@@ -279,7 +279,7 @@
     "source": "pdf",
     "site_price_note": "На сайте указано 78 000 рублей — в демо используется цена из прайс-листа PDF.",
     "stock": true,
-    "img": "assets/products/pdf/linda-pro-alt.png",
+    "img": "assets/products/studio/pdf_linda-pro-alt.jpg",
     "img_site": "assets/products/linda-pro.jpg",
     "short": "Индивидуальное моторизованное средство пожаротушения на базе двигателя МОБИЛ.",
     "audiences": [
@@ -325,7 +325,7 @@
     "source": "pdf",
     "site_price_note": "На сайте указано 360 000 рублей — в демо используется цена из прайс-листа PDF.",
     "stock": true,
-    "img": "assets/products/pdf/kotorna-40-80.png",
+    "img": "assets/products/studio/pdf_kotorna-40-80.jpg",
     "img_site": "assets/products/kotorna.jpg",
     "short": "Три режима: высокое давление, режим мотопомпы, самозаполнение ёмкости. Мощность 13 л.с.",
     "audiences": [
@@ -377,7 +377,7 @@
     "price": 250000,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/linda-12-170.png",
+    "img": "assets/products/studio/pdf_linda-12-170.jpg",
     "img_site": "assets/products/linda-12-170.png",
     "short": "Тушение пожаров подкласса А1; давление до 170 бар; шланг высокого давления 50 м.",
     "audiences": [
@@ -451,7 +451,7 @@
     "source": "pdf",
     "site_price_note": "На сайте указано 143 000 рублей — в демо используется цена из прайс-листа PDF (104 000 рублей).",
     "stock": true,
-    "img": "assets/products/pdf/linda-3.png",
+    "img": "assets/products/studio/pdf_linda-3.jpg",
     "img_site": "assets/products/linda-3.png",
     "short": "Производительность 500 л/мин; подъём 65 м; всасывание 7 м. Код ВО2.",
     "audiences": [
@@ -520,7 +520,7 @@
     "price": 120000,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/linda-3-prof.png",
+    "img": "assets/products/studio/pdf_linda-3-prof.jpg",
     "short": "Производительность 600 л/мин; расширенная комплектация рукавами и сумкой для оснастки.",
     "audiences": [
       "leshoz",
@@ -571,7 +571,7 @@
     "source": "pdf",
     "site_price_note": "На сайте указано 45 500 рублей — уточнено по прайс-листу PDF (позиция РДВ-1000).",
     "stock": true,
-    "img": "assets/products/rdv-1000.jpg",
+    "img": "assets/products/studio/rdv-1000.jpg",
     "short": "Закрытая ёмкость свыше 300 л (код ВО7) для запаса огнетушащей жидкости.",
     "audiences": [
       "leshoz",
@@ -631,7 +631,7 @@
     "price": 55000,
     "source": "pdf",
     "stock": true,
-    "img": "assets/products/pdf/vo5-reservoir.png",
+    "img": "assets/products/studio/pdf_vo5-reservoir.jpg",
     "short": "Мягкая складная ёмкость ПВХ 1000 г/м²; надувной тубус; поддон и ножной насос.",
     "audiences": [
       "leshoz",
@@ -682,7 +682,7 @@
     "source": "site",
     "source_note": "В прайс-листе PDF отдельная цена по этой позиции в выгрузке не сопоставлена однозначно; цена с сайта.",
     "stock": true,
-    "img": "assets/products/xlopushka.jpg",
+    "img": "assets/products/studio/xlopushka.jpg",
     "short": "Инвентарь для захлёстывания низового огня (код группы СП6 — лопата лесопожарная / смежный инвентарь; точное отнесение кода уточняется).",
     "audiences": [
       "leshoz",
@@ -712,7 +712,7 @@
     "source": "pdf",
     "price_note": "Ориентир из прайс-листа PDF (около 2 940 000 рублей); комплектация влияет на итог — запросите коммерческое предложение.",
     "stock": false,
-    "img": "assets/products/pdf/apl-uaz.png",
+    "img": "assets/products/studio/pdf_apl-uaz.jpg",
     "short": "Малый лесопатрульный комплекс: полноприводное шасси до 3,5 т с лесопожарным комплектом.",
     "audiences": [
       "leshoz",
