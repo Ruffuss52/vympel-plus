@@ -11,7 +11,6 @@
   <link rel="icon" href="assets/logo-vymp.png">
 </head>
 <body>
-  <div class="demo-banner">Демо-макет сайта · цены по прайс-листу PDF (где сопоставлено) · прайс-лист для скачивания на сайте не размещается</div>
   <div class="topbar">
     <div class="wrap">
       <span>город Нижний Новгород · понедельник–пятница, с 9:00 до 18:30</span>
@@ -20,10 +19,7 @@
   </div>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="assets/logo-vymp.png" alt="">
-        <span>ВЫМПЕЛ-ПЛЮС<small>Лесопожарное оборудование</small></span>
-      </a>
+      <a class="brand" href="index.html">ВЫМПЕЛ-ПЛЮС</a>
       <nav class="nav-links" aria-label="Основное меню">
         <a href="catalog.html">Каталог</a>
         <a href="#audiences">Решения</a>
@@ -42,32 +38,25 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Производитель · город Нижний Новгород</span>
-        <h1>ВЫМПЕЛ-ПЛЮС</h1>
-        <p>Лесопожарное оборудование и техника для лесных хозяйств, аварийно-спасательных служб, авиационной охраны лесов и особо охраняемых природных территорий.</p>
+        <h1>Лесопожарное оборудование и техника для лесных хозяйств, аварийно-спасательных служб и особо охраняемых природных территорий</h1>
+        <p>Цены, технические характеристики и документы — на сайте. Коммерческое предложение направляется на электронную почту по запросу.</p>
         <div class="hero-actions">
           <button class="btn" type="button" data-rfq-send>Запросить коммерческое предложение</button>
           <button class="btn btn-ghost" type="button" data-price-list>Запросить прайс-лист</button>
         </div>
       </div>
       <aside class="hero-search" aria-label="Поиск по коду технического средства">
-        <p class="hero-search-kicker">Основной вход в каталог</p>
         <h2>Найти по коду технического средства</h2>
         <label for="q">Код или название</label>
-        <div class="hero-search-row">
-          <input id="q" placeholder="Например, ВО2 или мотопомпа" autocomplete="off">
-          <button class="btn" type="button" id="q-go">Найти</button>
-        </div>
+        <input id="q" placeholder="Например, ВО2 или мотопомпа" autocomplete="off">
         <div class="code-chips" role="list">
           <a class="tag" href="catalog.html?code=СП1" role="listitem">СП1</a>
           <a class="tag" href="catalog.html?code=СП2" role="listitem">СП2</a>
           <a class="tag" href="catalog.html?code=СП4" role="listitem">СП4</a>
           <a class="tag" href="catalog.html?code=ВО1" role="listitem">ВО1</a>
           <a class="tag" href="catalog.html?code=ВО2" role="listitem">ВО2</a>
-          <a class="tag" href="catalog.html?code=ВО5" role="listitem">ВО5</a>
-          <a class="tag" href="catalog.html?code=ВО7" role="listitem">ВО7</a>
           <a class="tag" href="catalog.html?code=АПЛ" role="listitem">АПЛ</a>
         </div>
-        <p class="hero-search-note">Коды по распоряжению Правительства Российской Федерации от 19.07.2019 № 1605-р. Подбор — по нормативам и техническому заданию заказчика.</p>
       </aside>
     </div>
   </section>
@@ -187,15 +176,11 @@
       document.getElementById("popular-grid").innerHTML = list.map((p) => productCard(p)).join("");
       bindCommonActions(document.getElementById("popular-grid"));
       const input = document.getElementById("q");
-      const go = document.getElementById("q-go");
-      const runSearch = () => {
-        const v = input.value.trim();
-        location.href = "catalog.html?q=" + encodeURIComponent(v);
-      };
       input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") runSearch();
+        if (e.key === "Enter") {
+          location.href = "catalog.html?q=" + encodeURIComponent(input.value.trim());
+        }
       });
-      go.addEventListener("click", runSearch);
     });
   </script>
 </body>
