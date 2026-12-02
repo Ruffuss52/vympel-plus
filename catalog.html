@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — ВЫМПЕЛ-ПЛЮС</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo-vymp.png">
+</head>
+<body>
+  <div class="demo-banner">Демо-каталог · фильтр по кодам технических средств · цены преимущественно из прайс-листа PDF</div>
+  <div class="topbar">
+    <div class="wrap">
+      <span>город Нижний Новгород · понедельник–пятница, с 9:00 до 18:30</span>
+      <span>+7 (831) 215-33-36 · +7 (962) 518-17-06 · info@vympelplus.ru</span>
+    </div>
+  </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-vymp.png" alt="">
+        <span>ВЫМПЕЛ-ПЛЮС<small>Лесопожарное оборудование</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#audiences">Решения</a>
+        <a href="index.html#docs">Документы</a>
+        <a href="index.html#buy">Порядок приобретения</a>
+        <a href="index.html#about">О компании</a>
+        <a href="mailto:info@vympelplus.ru">Контакты</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn" type="button" data-rfq-send>Запросить коммерческое предложение</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="index.html">Главная</a> / Каталог / Лесопожарное оборудование</p>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:1.25rem">Лесопожарное оборудование</h1>
+      <div class="catalog-layout">
+        <aside class="card filters">
+          <h3 style="margin-bottom:0.75rem">Код технического средства</h3>
+          <label class="check"><input type="checkbox" name="code" value="СП1"> СП1 — ранцевые лесные огнетушители</label>
+          <label class="check"><input type="checkbox" name="code" value="СП2"> СП2 — зажигательные аппараты</label>
+          <label class="check"><input type="checkbox" name="code" value="СП4"> СП4 — индивидуальные моторизованные средства</label>
+          <label class="check"><input type="checkbox" name="code" value="ВО1"> ВО1 — установки высокого давления</label>
+          <label class="check"><input type="checkbox" name="code" value="ВО2"> ВО2 — мотопомпы до 600 л/мин</label>
+          <label class="check"><input type="checkbox" name="code" value="ВО5"> ВО5 — резервуары открытого типа</label>
+          <label class="check"><input type="checkbox" name="code" value="ВО7"> ВО7 — ёмкости закрытые свыше 300 л</label>
+          <label class="check"><input type="checkbox" name="code" value="АПЛ"> АПЛ — патрульные лесопожарные автомобили</label>
+          <h3 style="margin:1.2rem 0 0.5rem">Цена, рублей</h3>
+          <label for="pmin">От</label>
+          <input id="pmin" type="number" min="0" placeholder="0">
+          <label for="pmax" style="margin-top:0.4rem;display:block">До</label>
+          <input id="pmax" type="number" min="0" placeholder="10000000">
+          <label class="check" style="margin-top:1rem"><input type="checkbox" id="instock" checked> В наличии / под заказ с явной пометкой</label>
+        </aside>
+        <div>
+          <div class="card rfq-bar">
+            <span>В запросе на коммерческое предложение: <b><span data-rfq-count>0</span> позиций</b></span>
+            <span style="display:flex;gap:0.5rem;flex-wrap:wrap">
+              <button class="btn" type="button" data-rfq-send>Отправить запрос</button>
+              <button class="btn btn-ghost" type="button" data-price-list>Запросить прайс-лист</button>
+            </span>
+          </div>
+          <p class="lead" id="catalog-meta"></p>
+          <div class="grid grid-3" id="catalog-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <b>Общество с ограниченной ответственностью «ВЫМПЕЛ-ПЛЮС»</b> · ИНН 5256166565 · ОГРН 1175275062621 · город Нижний Новгород<br>
+      Прайс-лист PDF на сайте не публикуется — только кнопка «Запросить прайс-лист».
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    let all = [];
+
+    function selectedCodes() {
+      return [...document.querySelectorAll('input[name="code"]:checked')].map((el) => el.value);
+    }
+
+    function render() {
+      const codes = selectedCodes();
+      const q = (params.get("q") || "").trim().toLowerCase();
+      const audience = params.get("audience");
+      const pmin = Number(document.getElementById("pmin").value || 0);
+      const pmax = Number(document.getElementById("pmax").value || 0);
+      let list = all.slice();
+      if (codes.length) list = list.filter((p) => codes.includes(p.code));
+      if (audience) list = list.filter((p) => (p.audiences || []).includes(audience));
+      if (q) list = list.filter((p) => (p.name + " " + p.code + " " + p.id).toLowerCase().includes(q));
+      if (pmin) list = list.filter((p) => p.price >= pmin);
+      if (pmax) list = list.filter((p) => p.price <= pmax);
+      document.getElementById("catalog-meta").textContent =
+        `Показано позиций: ${list.length}. Источник цен: прайс-лист PDF (кроме явно помеченных позиций с сайта).`;
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = list.map((p) => productCard(p)).join("") || "<p class='lead'>Нет позиций по выбранным фильтрам.</p>";
+      bindCommonActions(grid);
+    }
+
+    loadProducts().then((products) => {
+      all = products;
+      const pre = params.get("code");
+      if (pre) {
+        const box = document.querySelector(`input[name="code"][value="${CSS.escape(pre)}"]`);
+        if (box) box.checked = true;
+      }
+      document.querySelectorAll(".filters input").forEach((el) => el.addEventListener("input", render));
+      render();
+    });
+  </script>
+</body>
+</html>
