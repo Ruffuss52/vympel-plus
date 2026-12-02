@@ -65,18 +65,15 @@ function requestPriceList() {
 }
 
 function downloadTzStub(name) {
-  const text =
-    "Техническое задание (демо-макет)\n\n" +
-    "Изделие: " +
-    name +
-    "\n\nЭто демонстрационный файл. На рабочем сайте здесь будет актуальный PDF технического задания от производителя.\n\nООО «ВЫМПЕЛ-ПЛЮС»\n";
-  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const safe = String(name || "product").replace(/[^\wа-яё-]+/gi, "_").slice(0, 40);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "TZ-demo-" + name.replace(/[^\wа-яё-]+/gi, "_").slice(0, 40) + ".txt";
+  a.href = "assets/docs/tz-demo.pdf";
+  a.download = "TZ-demo-" + safe + ".pdf";
+  a.rel = "noopener";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
-  toast("Скачан демонстрационный файл технического задания");
+  a.remove();
+  toast("Скачан демонстрационный PDF технического задания");
 }
 
 async function loadProducts() {

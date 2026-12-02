@@ -52,11 +52,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     <div class="grid grid-2" style="margin-top:1.25rem">
       <article class="card"><h3>Комплектация</h3><p class="lead" style="margin-top:0.6rem">${escapeHtml(p.kit || "")}</p></article>
-      <article class="card"><h3>Документы</h3><p class="lead" style="margin-top:0.6rem">
-        Паспорт и руководство по эксплуатации — PDF по запросу / после проверки файла<br>
-        Сертификат или декларация соответствия — PDF (номер и срок не выдуманы на демо)<br>
-        Техническое задание на данную модель — кнопка «Скачать техническое задание» (демо-файл)
-      </p></article>
+      <article class="card"><h3>Документы</h3>
+        <ul class="doc-list">
+          <li>Паспорт и руководство по эксплуатации — PDF по запросу / после проверки файла</li>
+          <li>Сертификат или декларация соответствия — PDF (номер и срок не выдуманы на демо)</li>
+          <li>
+            <span>Техническое задание на данную модель (демо-файл PDF)</span>
+            <button class="btn btn-ghost" type="button" data-tz="${escapeHtml(p.name)}">Скачать техническое задание</button>
+          </li>
+        </ul>
+      </article>
     </div>
 
     <h2 style="margin:2rem 0 0.8rem">Сопутствующие товары</h2>
